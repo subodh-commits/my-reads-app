@@ -1,4 +1,5 @@
 import BookShelf from '../components/BookShelf.js';
+import FloatingButton from '../components/FloatingButton.js';
 
 const SHELVES = [
   { key: 'currentlyReading', title: 'Currently Reading' },
@@ -18,6 +19,7 @@ function HomePage({ books, onShelfChange }) {
           onShelfChange={onShelfChange}
         />
       ))}
+      <FloatingButton />
     </main>
   );
 }
