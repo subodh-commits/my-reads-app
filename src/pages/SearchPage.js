@@ -12,12 +12,13 @@ function SearchPage({ books, onShelfChange }) {
   function handleSearch(query) {
     latestQuery.current = query;
 
-    if (!query.trim()) {
+    const trimmedQuery = query.trim();
+    if (!trimmedQuery) {
       setResults([]);
       return;
     }
 
-    BooksAPI.search(query, 20).then((found) => {
+    BooksAPI.search(trimmedQuery, 20).then((found) => {
       if (latestQuery.current !== query) return;
       setResults(found);
     });
