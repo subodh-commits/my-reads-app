@@ -1,12 +1,46 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import * as BooksAPI from '../services/BooksAPI.js';
+import SearchBar from '../components/SearchBar.js';
+import BookCard from '../components/BookCard.js';
 
-function SearchPage() {
+function SearchPage({ books, onShelfChange }) {
+  const [results, setResults] = useState([]);
+  const latestQuery = useRef('');
+
+  function handleSearch(query) {
+    latestQuery.current = query;
+
+    if (!query.trim()) {
+      setResults([]);
+      return;
+    }
+
+    BooksAPI.search(query, 20).then((found) => {
+      if (latestQuery.current !== query) return;
+
+      const merged = found.map((book) => {
+        const inLibrary = books.find((b) => b.id === book.id);
+        return { ...book, shelf: inLibrary ? inLibrary.shelf : 'none' };
+      });
+      setResults(merged);
+    });
+  }
+
   return (
     <main>
       <Link className="back-button" to="/">
         Close
       </Link>
       <h1>Search</h1>
+      <SearchBar onSearch={handleSearch} />
+      <ul className="search-results">
+        {results.map((book) => (
+          <li key={book.id}>
+            <BookCard book={book} onShelfChange={onShelfChange} />
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

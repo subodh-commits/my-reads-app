@@ -27,7 +27,10 @@ function App() {
         path="/"
         element={<HomePage books={books} onShelfChange={handleShelfChange} />}
       />
-      <Route path="/search" element={<SearchPage />} />
+      <Route
+        path="/search"
+        element={<SearchPage books={books} onShelfChange={handleShelfChange} />}
+      />
     </Routes>
   );
 }
