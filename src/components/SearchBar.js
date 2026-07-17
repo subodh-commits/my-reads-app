@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import '../styles/search-bar.css';
 
 function SearchBar({ onSearch }) {
   const [query, setQuery] = useState('');
@@ -13,6 +14,7 @@ function SearchBar({ onSearch }) {
     <input
       className="search-input"
       type="text"
+      aria-label="Search for a book"
       placeholder="Search by title or author"
       value={query}
       onChange={handleChange}

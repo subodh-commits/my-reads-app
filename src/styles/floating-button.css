@@ -1,0 +1,20 @@
+.floating-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 1.75rem;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.floating-button:hover {
+  filter: brightness(1.1);
+}

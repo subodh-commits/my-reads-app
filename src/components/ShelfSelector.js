@@ -1,3 +1,5 @@
+import '../styles/shelf-selector.css';
+
 const SHELF_OPTIONS = [
   { value: 'currentlyReading', label: 'Currently Reading' },
   { value: 'wantToRead', label: 'Want to Read' },
@@ -9,6 +11,7 @@ function ShelfSelector({ shelf, onChange }) {
   return (
     <select
       className="shelf-selector"
+      aria-label="Move book to shelf"
       value={shelf ?? 'none'}
       onChange={(event) => onChange(event.target.value)}
     >

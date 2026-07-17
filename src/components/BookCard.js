@@ -1,4 +1,5 @@
 import ShelfSelector from './ShelfSelector.js';
+import '../styles/book-card.css';
 
 function BookCard({ book, onShelfChange }) {
   const thumbnail = book.imageLinks?.thumbnail;

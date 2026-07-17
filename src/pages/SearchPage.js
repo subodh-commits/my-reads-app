@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import * as BooksAPI from '../services/BooksAPI.js';
 import SearchBar from '../components/SearchBar.js';
 import BookCard from '../components/BookCard.js';
+import '../styles/search-page.css';
 
 function SearchPage({ books, onShelfChange }) {
   const [results, setResults] = useState([]);
@@ -31,7 +32,7 @@ function SearchPage({ books, onShelfChange }) {
   });
 
   return (
-    <main>
+    <main className="search-page">
       <Link className="back-button" to="/">
         Close
       </Link>

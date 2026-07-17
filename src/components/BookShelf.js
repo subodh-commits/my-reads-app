@@ -1,4 +1,5 @@
 import BookCard from './BookCard.js';
+import '../styles/book-shelf.css';
 
 function BookShelf({ title, books, onShelfChange }) {
   return (

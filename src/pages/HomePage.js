@@ -1,5 +1,6 @@
 import BookShelf from '../components/BookShelf.js';
 import FloatingButton from '../components/FloatingButton.js';
+import '../styles/home-page.css';
 
 const SHELVES = [
   { key: 'currentlyReading', title: 'Currently Reading' },
@@ -9,7 +10,7 @@ const SHELVES = [
 
 function HomePage({ books, onShelfChange }) {
   return (
-    <main>
+    <main className="home-page">
       <h1>MyReads</h1>
       {SHELVES.map((shelf) => (
         <BookShelf
