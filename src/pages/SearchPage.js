@@ -18,14 +18,17 @@ function SearchPage({ books, onShelfChange }) {
 
     BooksAPI.search(query, 20).then((found) => {
       if (latestQuery.current !== query) return;
-
-      const merged = found.map((book) => {
-        const inLibrary = books.find((b) => b.id === book.id);
-        return { ...book, shelf: inLibrary ? inLibrary.shelf : 'none' };
-      });
-      setResults(merged);
+      setResults(found);
     });
   }
+
+  // Derive each result's shelf from the live shared library on every render,
+  // so a shelf change made anywhere is reflected here immediately, without
+  // waiting on a re-search.
+  const resultsWithShelf = results.map((book) => {
+    const inLibrary = books.find((b) => b.id === book.id);
+    return { ...book, shelf: inLibrary ? inLibrary.shelf : 'none' };
+  });
 
   return (
     <main>
@@ -35,7 +38,7 @@ function SearchPage({ books, onShelfChange }) {
       <h1>Search</h1>
       <SearchBar onSearch={handleSearch} />
       <ul className="search-results">
-        {results.map((book) => (
+        {resultsWithShelf.map((book) => (
           <li key={book.id}>
             <BookCard book={book} onShelfChange={onShelfChange} />
           </li>
