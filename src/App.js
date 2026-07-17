@@ -12,9 +12,21 @@ function App() {
     BooksAPI.getAll().then(setBooks);
   }, []);
 
+  function handleShelfChange(book, shelf) {
+    BooksAPI.update(book, shelf).then(() => {
+      setBooks((prevBooks) => {
+        const rest = prevBooks.filter((b) => b.id !== book.id);
+        return shelf === 'none' ? rest : [...rest, { ...book, shelf }];
+      });
+    });
+  }
+
   return (
     <Routes>
-      <Route path="/" element={<HomePage books={books} />} />
+      <Route
+        path="/"
+        element={<HomePage books={books} onShelfChange={handleShelfChange} />}
+      />
       <Route path="/search" element={<SearchPage />} />
     </Routes>
   );

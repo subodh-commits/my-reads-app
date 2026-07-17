@@ -1,4 +1,6 @@
-function BookCard({ book }) {
+import ShelfSelector from './ShelfSelector.js';
+
+function BookCard({ book, onShelfChange }) {
   const thumbnail = book.imageLinks?.thumbnail;
   const authors = book.authors?.length ? book.authors.join(', ') : 'Unknown Author';
 
@@ -17,6 +19,10 @@ function BookCard({ book }) {
       </div>
       <p className="book-title">{book.title}</p>
       <p className="book-author">{authors}</p>
+      <ShelfSelector
+        shelf={book.shelf}
+        onChange={(shelf) => onShelfChange(book, shelf)}
+      />
     </div>
   );
 }

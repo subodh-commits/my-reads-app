@@ -6,7 +6,7 @@ const SHELVES = [
   { key: 'read', title: 'Read' },
 ];
 
-function HomePage({ books }) {
+function HomePage({ books, onShelfChange }) {
   return (
     <main>
       <h1>MyReads</h1>
@@ -15,6 +15,7 @@ function HomePage({ books }) {
           key={shelf.key}
           title={shelf.title}
           books={books.filter((book) => book.shelf === shelf.key)}
+          onShelfChange={onShelfChange}
         />
       ))}
     </main>
